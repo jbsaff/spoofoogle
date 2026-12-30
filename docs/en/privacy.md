@@ -2,7 +2,7 @@
 
 ## Local processing and cloud AI
 
-Whisper transcribes audio locally and Piper synthesizes spoken replies locally. The selected cloud backend receives recognized text, the speaker’s conversation and configured household/device context needed for the request. Codex CLI uses your own ChatGPT sign-in; OpenAI API and DeepSeek API use separate saved provider keys. Relevant HA tool inputs/results can be sent to that selected provider. Local STT/TTS does not make the entire assistant offline.
+Whisper transcribes audio locally and Piper synthesizes spoken replies locally. The selected cloud backend receives recognized text, the speaker’s conversation and configured household/device context needed for the request. Codex CLI uses your own ChatGPT sign-in; OpenAI API and DeepSeek API use separate saved provider keys. Relevant HA tool inputs/results can be sent to that selected provider. With Ollama, this data goes to your own server on the LAN instead. Local STT/TTS does not make the entire assistant offline.
 
 Home Assistant requests use the saved MCP connection. Local HA handling still calls HA; it can avoid a cloud AI request for supported commands. DeepSeek web search is not enabled. The optional OpenAI web-search feature follows OpenAI’s policies. Provider-side retention and billing follow the provider’s terms.
 

@@ -36,7 +36,7 @@ Actual dashboard with **synthetic demonstration data**. Screenshots are illustra
 
 [![How Spoofoogle works - open full-size diagram](docs/assets/how-it-works-en.svg)](docs/assets/how-it-works-en.svg)
 
-Speech recognition and synthesis run locally. Cloud AI can use Codex CLI, OpenAI API or DeepSeek API; Codex CLI is the installation default. Native timer operations use the speaker's own timer protocol. The diagram shows the main path, not every transport step; replies do not use Cast TTS.
+Speech recognition and synthesis run locally. AI can use Codex CLI, OpenAI API, DeepSeek API or your own local Ollama server; Codex CLI is the installation default. Native timer operations use the speaker's own timer protocol. The diagram shows the main path, not every transport step; replies do not use Cast TTS.
 
 The dashed boundary contains your Linux host and local network; cloud AI is outside it. The web dashboard handles configuration and diagnostics. The selected AI client accesses compatible Home Assistant tools over MCP; HA is optional for conversations and native timers.
 
@@ -95,12 +95,13 @@ Choose the provider **and model together in AI Assistant → Connections**. This
 | **Codex CLI**, default | Sign in with your own supported ChatGPT account; select from the CLI model list | Actual quota windows/reset times, plus daily and last-seven-day token activity when supported |
 | **OpenAI API** | Save an OpenAI API key and choose an available model | OpenAI billing link; no balance read with a standard project key |
 | **DeepSeek API** | Save a separate DeepSeek key and choose an available model; initially `deepseek-flash` | On-demand account balance and currency |
+| **Ollama**, local | Enter the address of an Ollama server on your LAN and choose an installed model; initially `qwen3.5:4b` | None; no key or account |
 
-Provider/model settings and API keys are retained separately. **Delete API key** removes only that locally saved key and does not switch backends; the button is disabled without a saved key. HA MCP is optional for all three backends and is configured independently in Connections.
+Provider/model settings and API keys are retained separately. **Delete API key** removes only that locally saved key and does not switch backends; the button is disabled without a saved key. HA MCP is optional for all backends and is configured independently in Connections.
 
 **Connected** means Codex sign-in or a successful API access check, not an audible response or available credit. Billing errors, request limits and rejected keys have specific messages in activity, diagnostics, connection status and spoken replies. Balance/limit reads are cached for 60 seconds; Codex figures cover the whole account, not just Spoofoogle. [Configuration and account details](docs/en/configuration.md).
 
-The installer keeps an existing Codex CLI or installs a pinned official package after SHA-256 verification. API backends are opt-in (`--ai-backend openai` / `--ai-backend deepseek`) and billed separately from ChatGPT. Their automated adapter tests do not establish end-to-end voice compatibility with a physical speaker. Test your own account, model and device; no credentials are bundled.
+The installer keeps an existing Codex CLI or installs a pinned official package after SHA-256 verification. API backends are opt-in (`--ai-backend openai` / `--ai-backend deepseek` / `--ai-backend ollama`); OpenAI and DeepSeek are billed separately from ChatGPT. Their automated adapter tests do not establish end-to-end voice compatibility with a physical speaker. Test your own account, model and device; no credentials are bundled.
 
 ## Languages and models
 

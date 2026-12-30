@@ -36,7 +36,7 @@ class FirstInstallBackendTests(unittest.TestCase):
    path.write_text(json.dumps(configured));self.invoke(module,['--yes'])
    self.assertEqual(json.loads(path.read_text()),configured)
  def test_api_requires_explicit_selection_and_is_preserved_on_rerun(self):
-  for backend in ('openai','deepseek'):
+  for backend in ('openai','deepseek','ollama'):
    with self.subTest(backend=backend),tempfile.TemporaryDirectory() as d:
     root=self.prepare(d);module=self.module(root)
     self.invoke(module,['--yes','--ai-backend',backend])
@@ -64,6 +64,6 @@ class FirstInstallBackendTests(unittest.TestCase):
  def test_dry_run_reports_backend_without_creating_configuration(self):
   with tempfile.TemporaryDirectory() as d:
    root=self.prepare(d);module=self.module(root)
-   for option,expected in [([], 'codex'),(['--ai-backend','openai'],'openai'),(['--ai-backend','deepseek'],'deepseek')]:
+   for option,expected in [([], 'codex'),(['--ai-backend','openai'],'openai'),(['--ai-backend','deepseek'],'deepseek'),(['--ai-backend','ollama'],'ollama')]:
     report=self.invoke(module,['--dry-run',*option]);self.assertEqual(report['ai_backend'],expected);self.assertFalse(report['writes'])
    self.assertFalse((root/'runtime').exists());self.assertFalse((root/'app/assistant_backend.json').exists())

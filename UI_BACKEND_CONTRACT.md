@@ -6,7 +6,7 @@ The backend is the source of truth. Speaker setting POSTs include `speaker_id` a
 
 Background GET refreshes preserve unsaved forms, their original conflict-check revisions, focus, selection and expanded details. Switching speakers requires resolving edits. A UI-language change preserves drafts and sends no settings write. The panel has one dark theme.
 
-AI provider/model selection is shared in **AI Assistant → Connections**, including Codex CLI. OpenAI/DeepSeek keep independent model/key profiles. Responses contains scoped effort/style, and Context separates household instructions from speaker additions. A shared Codex model, once explicitly saved, takes precedence over legacy speaker model preferences. Upgrades do not silently create that new shared choice.
+AI provider/model selection is shared in **AI Assistant → Connections**, including Codex CLI. OpenAI/DeepSeek keep independent model/key profiles; Ollama keeps a model and a LAN `base_url` instead of a key. Responses contains scoped effort/style, and Context separates household instructions from speaker additions. A shared Codex model, once explicitly saved, takes precedence over legacy speaker model preferences. Upgrades do not silently create that new shared choice.
 
 ## AI credentials, account metadata and failures
 

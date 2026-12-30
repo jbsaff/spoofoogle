@@ -91,7 +91,7 @@ def answer(question, history=None, retry_transcription=None):
         return system_message(ROOT,'command_unrecognized')
     path=ROOT/'assistant_backend.json'
     backend=json.loads(path.read_text(encoding='utf-8-sig')).get('backend','deepseek') if path.exists() else 'deepseek'
-    if backend=='openai':
+    if backend in ('openai','ollama'):
         from openai_api_backend import answer as api_answer
         return api_answer(question,history=history)
     if backend=='codex':

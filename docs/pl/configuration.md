@@ -19,13 +19,14 @@ Etykiety określają ustawienia wspólne, domyślne i nadpisania urządzenia. Se
 
 ## Połączenia AI i modele
 
-W **Asystent AI → Połączenia** wybierz **Codex CLI**, **OpenAI API** lub **DeepSeek API**, tam wybierz model i zapisz. Ten wybór dotyczy wszystkich głośników; rozmowy i kontekst pozostają osobne. Sama zmiana selektora nie aktywuje niezapisanego wyboru.
+W **Asystent AI → Połączenia** wybierz **Codex CLI**, **OpenAI API**, **DeepSeek API** lub **Ollama**, tam wybierz model i zapisz. Ten wybór dotyczy wszystkich głośników; rozmowy i kontekst pozostają osobne. Sama zmiana selektora nie aktywuje niezapisanego wyboru.
 
 | Dostawca | Konfiguracja | Informacje o koncie |
 | --- | --- | --- |
 | Codex CLI, domyślny po instalacji | Zaloguj własne obsługiwane konto ChatGPT i odśwież listę dostępnych modeli | Okna limitów, terminy odnowienia i dzienne dane tokenów, jeśli obsługuje je zainstalowany CLI |
 | OpenAI API, eksperymentalny | Wpisz klucz OpenAI API, odśwież modele, wybierz model i zapisz | Link do rozliczeń OpenAI; zwykły klucz projektu nie udostępnia tu salda kredytów |
 | DeepSeek API, eksperymentalny | Wpisz osobny klucz DeepSeek, odśwież modele, wybierz model i zapisz | Saldo i waluta zwrócone przez DeepSeek |
+| Ollama, lokalnie, eksperymentalny | Wpisz adres serwera, odśwież modele, wybierz model i zapisz | Brak |
 
 Codex korzysta z istniejącego CLI lub przypiętej oficjalnej paczki instalatora po sprawdzeniu SHA-256. **Domyślny model Codexa** korzysta z konfiguracji CLI. Zapis wspólnego modelu ma pierwszeństwo przed dawnymi ustawieniami modelu poszczególnych głośników; aktualizacja zachowuje stare wybory do zapisania wspólnego modelu. Przegląd odczytuje rzeczywistą konfigurację.
 
@@ -35,11 +36,21 @@ Lista modeli i test dostępu korzystają z wybranego dostawcy/klucza. Udany test
 
 ### Parametry odpowiedzi
 
-Effort i styl pozostają w **Odpowiedziach**, z wartościami domyślnymi lub nadpisaniem głośnika. OpenAI używa wybranego effortu. DeepSeek mapuje Niski na wyłączenie rozumowania (`none`), Średni na `low`, Wysoki na `high`. Wyższy effort może zwiększyć opóźnienie. Obsługiwane lokalne komendy HA/timerów są wykonywane przed AI; nieudane lub niepotwierdzone akcje domowe nie są automatycznie powtarzane ani przenoszone do innego dostawcy.
+Effort i styl pozostają w **Odpowiedziach**, z wartościami domyślnymi lub nadpisaniem głośnika. OpenAI używa wybranego effortu. DeepSeek i Ollama mapują Niski na wyłączenie rozumowania (`none`), Średni na `low`, Wysoki na `high`. Wyższy effort może zwiększyć opóźnienie. Obsługiwane lokalne komendy HA/timerów są wykonywane przed AI; nieudane lub niepotwierdzone akcje domowe nie są automatycznie powtarzane ani przenoszone do innego dostawcy.
 
 ## DeepSeek API
 
 Utwórz własny klucz w [DeepSeek Platform](https://platform.deepseek.com/), wybierz **DeepSeek API**, odśwież modele i zapisz. Początkowy model to `deepseek-flash`; dostępność dla konta sprawdzaj przez zwróconą listę. Adapter używa [Responses API](https://api-docs.deepseek.com/guides/responses_api/) pod `https://api.deepseek.com`, z lokalnym wykonywaniem narzędzi HA MCP. Wyszukiwanie WWW DeepSeek nie jest włączone w tej integracji. Opcja wyszukiwania OpenAI dotyczy tylko OpenAI.
+
+## Ollama
+
+Wybierz **Ollama**, wpisz adres swojego serwera, np. `http://192.168.1.10:11434`, odśwież modele i zapisz. Klucz API nie jest potrzebny. Pominięte `http://` i port 11434 są uzupełniane. Adapter używa zgodnego z OpenAI Responses API Ollamy pod `/v1/responses`, więc wymaga Ollamy 0.13.3 lub nowszej.
+
+- Serwer musi nasłuchiwać w sieci LAN (`OLLAMA_HOST=0.0.0.0`) i być w tej samej podsieci co Spoofoogle. Procesy głośników nie łączą się z innymi sieciami. Podaj adres IP, jeśli nazwa hosta nie jest rozpoznawana na serwerze Spoofoogle.
+- Początkowy model to `qwen3.5:4b`; najpierw pobierz go na serwerze albo wybierz zainstalowany. Do sterowania Home Assistant wybierz model obsługujący narzędzia.
+- Na kartach z mniej niż 24 GB pamięci Ollama domyślnie używa kontekstu 4k i odrzuca dłuższe zapytania. Instrukcje, historia i narzędzia HA mogą go przekroczyć, więc ustaw na serwerze `OLLAMA_CONTEXT_LENGTH`, np. `16384`.
+- Model, który trzeba dopiero wczytać, może przekroczyć limit czasu odpowiedzi. `OLLAMA_KEEP_ALIVE=-1` utrzymuje go w pamięci.
+- Wyszukiwanie WWW nie jest dostępne.
 
 ## Saldo, limity i błędy API
 

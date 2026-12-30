@@ -11,7 +11,8 @@
       "timeout": "Przekroczono czas oczekiwania na API lub Home Assistant. Spróbuj ponownie później.",
       "api_unavailable": "{provider} API jest chwilowo niedostępne. Spróbuj ponownie później.",
       "api_error": "Nie udało mi się uzyskać odpowiedzi z API lub Home Assistanta. Spróbuj ponownie za chwilę.",
-      "action_uncertain": "Nie udało mi się potwierdzić wykonania polecenia w Home Assistant. Sprawdź stan urządzenia przed ponowieniem."
+      "action_uncertain": "Nie udało mi się potwierdzić wykonania polecenia w Home Assistant. Sprawdź stan urządzenia przed ponowieniem.",
+      "local_model_unavailable": "Wybrany model nie jest zainstalowany na serwerze {provider}. Pobierz go lub wybierz inny."
     },
     "en": {
       "insufficient_balance": "The {provider} API account has no available credit. Add credit in the provider billing dashboard.",
@@ -23,7 +24,8 @@
       "timeout": "The API or Home Assistant timed out. Please try again later.",
       "api_unavailable": "{provider} API is temporarily unavailable. Please try again later.",
       "api_error": "I could not get a response from the API or Home Assistant. Please try again shortly.",
-      "action_uncertain": "I could not confirm the Home Assistant action. Check the device state before trying again."
+      "action_uncertain": "I could not confirm the Home Assistant action. Check the device state before trying again.",
+      "local_model_unavailable": "The selected model is not installed on the {provider} server. Pull it there or choose another one."
     },
     "de": {
       "insufficient_balance": "Das {provider}-API-Konto hat kein Guthaben. Lade es im Abrechnungsbereich des Anbieters auf.",
@@ -35,7 +37,8 @@
       "timeout": "Die Wartezeit für API oder Home Assistant wurde überschritten. Versuche es später erneut.",
       "api_unavailable": "Die {provider}-API ist vorübergehend nicht verfügbar. Versuche es später erneut.",
       "api_error": "Ich konnte keine Antwort von API oder Home Assistant erhalten. Versuche es gleich erneut.",
-      "action_uncertain": "Ich konnte die Ausführung in Home Assistant nicht bestätigen. Prüfe den Gerätestatus, bevor du den Auftrag wiederholst."
+      "action_uncertain": "Ich konnte die Ausführung in Home Assistant nicht bestätigen. Prüfe den Gerätestatus, bevor du den Auftrag wiederholst.",
+      "local_model_unavailable": "Das gewählte Modell ist auf dem {provider}-Server nicht installiert. Lade es dort oder wähle ein anderes."
     },
     "fr": {
       "insufficient_balance": "Le compte API {provider} n’a plus de crédit. Rechargez-le dans le tableau de facturation du fournisseur.",
@@ -47,7 +50,8 @@
       "timeout": "Le délai de l’API ou de Home Assistant est dépassé. Réessayez plus tard.",
       "api_unavailable": "L’API {provider} est temporairement indisponible. Réessayez plus tard.",
       "api_error": "Je n’ai pas pu obtenir de réponse de l’API ou de Home Assistant. Réessayez dans un instant.",
-      "action_uncertain": "Je n’ai pas pu confirmer l’action dans Home Assistant. Vérifiez l’état de l’appareil avant de répéter la commande."
+      "action_uncertain": "Je n’ai pas pu confirmer l’action dans Home Assistant. Vérifiez l’état de l’appareil avant de répéter la commande.",
+      "local_model_unavailable": "Le modèle choisi n’est pas installé sur le serveur {provider}. Téléchargez-le ou choisissez-en un autre."
     },
     "es": {
       "insufficient_balance": "La cuenta API de {provider} no tiene crédito. Recárgala en el panel de facturación del proveedor.",
@@ -59,7 +63,8 @@
       "timeout": "Se agotó el tiempo de espera de la API o de Home Assistant. Inténtalo más tarde.",
       "api_unavailable": "La API de {provider} no está disponible temporalmente. Inténtalo más tarde.",
       "api_error": "No pude obtener respuesta de la API o de Home Assistant. Inténtalo dentro de un momento.",
-      "action_uncertain": "No pude confirmar la acción en Home Assistant. Comprueba el estado del dispositivo antes de repetir la orden."
+      "action_uncertain": "No pude confirmar la acción en Home Assistant. Comprueba el estado del dispositivo antes de repetir la orden.",
+      "local_model_unavailable": "El modelo elegido no está instalado en el servidor {provider}. Descárgalo o elige otro."
     },
     "it": {
       "insufficient_balance": "L’account API {provider} non ha credito. Ricaricalo nel pannello di fatturazione del fornitore.",
@@ -71,7 +76,8 @@
       "timeout": "Tempo di attesa esaurito per l’API o Home Assistant. Riprova più tardi.",
       "api_unavailable": "L’API {provider} è temporaneamente indisponibile. Riprova più tardi.",
       "api_error": "Non ho ricevuto risposta dall’API o da Home Assistant. Riprova tra poco.",
-      "action_uncertain": "Non ho potuto confermare l’azione in Home Assistant. Controlla lo stato del dispositivo prima di ripetere il comando."
+      "action_uncertain": "Non ho potuto confermare l’azione in Home Assistant. Controlla lo stato del dispositivo prima di ripetere il comando.",
+      "local_model_unavailable": "Il modello scelto non è installato sul server {provider}. Scaricalo o scegline un altro."
     },
     "nl": {
       "insufficient_balance": "Het {provider}-API-account heeft geen tegoed. Voeg tegoed toe in het facturatiepaneel van de aanbieder.",
@@ -83,7 +89,8 @@
       "timeout": "De API of Home Assistant reageerde niet op tijd. Probeer het later opnieuw.",
       "api_unavailable": "De {provider}-API is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
       "api_error": "Ik kon geen antwoord van de API of Home Assistant krijgen. Probeer het zo opnieuw.",
-      "action_uncertain": "Ik kon de Home Assistant-actie niet bevestigen. Controleer de apparaatstatus voordat je de opdracht herhaalt."
+      "action_uncertain": "Ik kon de Home Assistant-actie niet bevestigen. Controleer de apparaatstatus voordat je de opdracht herhaalt.",
+      "local_model_unavailable": "Het gekozen model is niet geïnstalleerd op de {provider}-server. Download het of kies een ander model."
     }
   }
 }

@@ -67,9 +67,10 @@ def main():
  def send(message):
   with write_lock:print(json.dumps(message),flush=True)
  from egress_policy import EgressPolicy
+ from ai_backend_settings import ollama_hosts
  backend=json.loads((root/'assistant_backend.json').read_text()).get('backend','codex')
  from network_environment import load as load_network
- EgressPolicy(lan=load_network(root)['subnet'],api_host={'codex':'localhost','openai':'api.openai.com','deepseek':'api.deepseek.com'}[backend],extra_api_hosts=('api.openai.com','api.deepseek.com')).install()
+ EgressPolicy(lan=load_network(root)['subnet'],api_host={'codex':'localhost','ollama':'localhost','openai':'api.openai.com','deepseek':'api.deepseek.com'}[backend],extra_api_hosts=('api.openai.com','api.deepseek.com'),local_hosts=lambda:ollama_hosts(root)).install()
  from native_engine import Engine
  engine=Engine()
  send({'type':'ready'})

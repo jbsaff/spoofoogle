@@ -19,13 +19,14 @@ Scope labels identify installation-wide settings, **Shared speaker settings** (u
 
 ## AI connections and models
 
-Choose **Codex CLI**, **OpenAI API** or **DeepSeek API** in **AI Assistant → Connections**, select the model there and save. This choice applies to every speaker; conversations and context remain separate. Changing the dropdown alone does not activate the draft.
+Choose **Codex CLI**, **OpenAI API**, **DeepSeek API** or **Ollama** in **AI Assistant → Connections**, select the model there and save. This choice applies to every speaker; conversations and context remain separate. Changing the dropdown alone does not activate the draft.
 
 | Provider | Setup | Account information |
 | --- | --- | --- |
 | Codex CLI, installation default | Sign in with your own supported ChatGPT account; refresh the available model list | Quota windows, reset times and daily token data when supported by the installed CLI |
 | OpenAI API, experimental | Enter an OpenAI API key, refresh models, select one and save | Link to OpenAI billing; the normal project key does not expose a credit balance here |
 | DeepSeek API, experimental | Enter a separate DeepSeek key, refresh models, select one and save | Balance and currency returned by DeepSeek |
+| Ollama, local, experimental | Enter the server address, refresh models, select one and save | None |
 
 Codex keeps an existing CLI or uses the installer’s pinned official package with SHA-256 verification. **Default Codex model** follows the CLI configuration. Saving a shared Codex model takes precedence over legacy per-speaker model overrides; upgrades leave old choices effective until a shared model is saved. The overview reads the effective configuration.
 
@@ -35,11 +36,21 @@ Model lists and access checks use the selected provider/key. A successful check 
 
 ### Response settings
 
-Effort and reply style stay in **Responses** and support speaker defaults/overrides. OpenAI uses the selected effort. DeepSeek maps Low to disabled thinking (`none`), Medium to `low`, and High to `high`. Higher effort can increase latency. Supported local timers/HA commands run before cloud AI; failed or uncertain home actions are not automatically replayed or moved to another provider.
+Effort and reply style stay in **Responses** and support speaker defaults/overrides. OpenAI uses the selected effort. DeepSeek and Ollama map Low to disabled thinking (`none`), Medium to `low`, and High to `high`. Higher effort can increase latency. Supported local timers/HA commands run before cloud AI; failed or uncertain home actions are not automatically replayed or moved to another provider.
 
 ## DeepSeek API
 
 Get your own key from [DeepSeek Platform](https://platform.deepseek.com/), choose **DeepSeek API**, refresh the model list and save. The initial model is `deepseek-flash`; use the returned list for account availability. This adapter uses the [Responses API](https://api-docs.deepseek.com/guides/responses_api/) at `https://api.deepseek.com` with locally executed HA MCP tools. DeepSeek web search is not enabled in this integration. The OpenAI web-search option applies only to OpenAI.
+
+## Ollama
+
+Choose **Ollama**, enter the address of your server, such as `http://192.168.1.10:11434`, refresh the model list and save. No API key is needed. `http://` and port 11434 are filled in when omitted. The adapter uses Ollama's OpenAI-compatible Responses API at `/v1/responses`, so Ollama 0.13.3 or newer is required.
+
+- The server must listen on the LAN (`OLLAMA_HOST=0.0.0.0`) and be on the same subnet as Spoofoogle. Speaker processes cannot reach other networks. Use an IP address if a host name does not resolve on the Spoofoogle server.
+- The initial model is `qwen3.5:4b`; pull it on the server first or choose an installed one. Choose a model with tool support to control Home Assistant.
+- Ollama defaults to a 4k context on GPUs with less than 24 GB of memory and refuses longer requests. Instructions, history and HA tools can exceed that, so set `OLLAMA_CONTEXT_LENGTH` on the server, for example to `16384`.
+- A model that has to be loaded first can exceed the voice time limit. `OLLAMA_KEEP_ALIVE=-1` keeps it in memory.
+- Web search is not available.
 
 ## Balance, limits and API errors
 

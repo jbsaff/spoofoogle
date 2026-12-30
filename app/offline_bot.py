@@ -43,13 +43,14 @@ def main():
     # Installed before constructing Whisper/Cast or resolving any external name.
     backend_file=ROOT/'assistant_backend.json'
     ai_backend=json.loads(backend_file.read_text(encoding='utf-8-sig')).get('backend','deepseek') if backend_file.exists() else 'deepseek'
-    if ai_backend not in ('codex','deepseek','openai'):
+    if ai_backend not in ('codex','deepseek','openai','ollama'):
         raise ValueError('Unknown AI backend')
     # The separate Codex process owns its OpenAI/MCP/web connections. The Mini
     # transport process itself needs LAN only when using this backend.
     from network_environment import load as load_network
+    from ai_backend_settings import ollama_hosts
     network=load_network(ROOT,require_legacy=True)
-    policy = EgressPolicy(lan=network['subnet'],api_host={'codex':'localhost','openai':'api.openai.com','deepseek':'api.deepseek.com'}[ai_backend],extra_api_hosts=('api.openai.com','api.deepseek.com'))
+    policy = EgressPolicy(lan=network['subnet'],api_host={'codex':'localhost','ollama':'localhost','openai':'api.openai.com','deepseek':'api.deepseek.com'}[ai_backend],extra_api_hosts=('api.openai.com','api.deepseek.com'),local_hosts=lambda:ollama_hosts(ROOT))
     policy.install()
     header = (SOURCE / 'mic_flac_header.bin').read_bytes()
     if args.playback == 'native':

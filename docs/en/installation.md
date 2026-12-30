@@ -24,7 +24,7 @@ When the wizard requests a power restart, start the download window first, unplu
 
 The default AI backend is Codex CLI. If no CLI is found, the installer downloads the pinned official package, verifies SHA-256, installs it under `~/.local/lib/mini-codex-VERSION` and creates `~/bin/codex`. An existing CLI is kept. Sign in through the panel after installation; authentication is not automated or copied. Home Assistant is optional: prepare the speaker without HA, or configure the shared connection in AI Assistant → Connections → Home Assistant connection.
 
-OpenAI API and DeepSeek API are optional backends: `bash install.sh --ai-backend openai` or `bash install.sh --ai-backend deepseek`. Configure the selected provider’s own key/model in **AI Assistant → Connections** after installation. Codex CLI remains the default. Automated adapters are tested; a complete API voice success on a physical speaker still needs your own verification. Installer reruns preserve an existing backend selection; change it in the panel.
+OpenAI API and DeepSeek API are optional backends: `bash install.sh --ai-backend openai` or `bash install.sh --ai-backend deepseek`. Configure the selected provider’s own key/model in **AI Assistant → Connections** after installation. Codex CLI remains the default. Automated adapters are tested; a complete API voice success on a physical speaker still needs your own verification. Installer reruns preserve an existing backend selection; change it in the panel. For a local model, use `bash install.sh --ai-backend ollama` and enter the server address in the panel ([Ollama](configuration.md#ollama)).
 
 ## Options
 

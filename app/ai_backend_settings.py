@@ -19,25 +19,57 @@ def secret(root):
  value=_read(secret_path(root),{})
  return value if isinstance(value,dict) else {}
 
-API_DEFAULTS={'openai':{'model':DEFAULT_MODEL,'web_search':True},'deepseek':{'model':'deepseek-flash','web_search':False}}
+API_DEFAULTS={'openai':{'model':DEFAULT_MODEL,'web_search':True},'deepseek':{'model':'deepseek-flash','web_search':False},'ollama':{'model':'qwen3.5:4b','web_search':False}}
+KEY_VARIABLES={'openai':'OPENAI_API_KEY','deepseek':'DEEPSEEK_API_KEY'}
+OLLAMA_KEY='ollama'  # The SDK requires a value; a local Ollama server ignores it.
 
-def api_provider(backend):return 'deepseek' if backend=='deepseek' else 'openai'
+def api_provider(backend):return backend if backend in ('deepseek','ollama') else 'openai'
 
-def credential_name(backend):return 'deepseek_api_key' if api_provider(backend)=='deepseek' else 'api_key'
+def credential_name(backend):return {'openai':'api_key','deepseek':'deepseek_api_key','ollama':'ollama_api_key'}[api_provider(backend)]
 
 def credentials(root,backend=None):
  backend=backend or config(root)['backend'];provider=api_provider(backend)
- return secret(root).get(credential_name(provider)) or os.environ.get('DEEPSEEK_API_KEY' if provider=='deepseek' else 'OPENAI_API_KEY','')
+ if provider=='ollama':return OLLAMA_KEY if config(root,provider)['base_url'] else ''
+ return secret(root).get(credential_name(provider)) or os.environ.get(KEY_VARIABLES[provider],'')
+
+def ollama_url(value):
+ """Normalize a user-entered Ollama address; the /v1 API path is added by the adapter."""
+ text=value.strip().rstrip('/')
+ if '://' not in text:text='http://'+text
+ try:url=urlsplit(text);port=url.port or (11434 if url.scheme=='http' else None)
+ except ValueError:raise ValueError('Nieprawidłowy adres serwera Ollama.') from None
+ if len(text)>300 or url.scheme not in ('http','https') or not url.hostname or url.username or url.password or url.query or url.fragment or url.path not in ('','/v1') or not re.fullmatch(r'[A-Za-z0-9.:_-]+',url.hostname):raise ValueError('Nieprawidłowy adres serwera Ollama.')
+ host='['+url.hostname+']' if ':' in url.hostname else url.hostname
+ return url.scheme+'://'+host+(':'+str(port) if port else '')
+
+def ollama_hosts(root):
+ """Configured Ollama host name for the speaker egress policy, read again after dashboard changes."""
+ try:host=urlsplit(config(root,'ollama')['base_url']).hostname
+ except (ValueError,TypeError,AttributeError):host=None
+ return (host.lower(),) if host else ()
+
+def require_ollama_lan(root,base_url):
+ """Apply the speaker egress policy up front, so a passing check also works by voice."""
+ from egress_policy import EgressPolicy
+ from network_environment import load
+ try:subnet=load(shared_root(root))['subnet']
+ except (OSError,ValueError):return
+ host=urlsplit(base_url).hostname
+ try:EgressPolicy(lan=subnet,local_hosts=lambda:(host,)).resolve(host,None)
+ except PermissionError:raise ValueError('Serwer Ollama musi być w tej samej sieci LAN co Spoofoogle.') from None
+ except OSError:raise ValueError('Nie znaleziono serwera Ollama pod tą nazwą. Podaj jego adres IP.') from None
 
 def config(root,backend=None):
  value=_read(shared_root(root)/'assistant_backend.json',{});backend=backend or value.get('backend','codex');provider=api_provider(backend);options=value.get(provider,{})
- return {'backend':backend,'model':options.get('model',API_DEFAULTS[provider]['model']),'web_search':options.get('web_search',API_DEFAULTS[provider]['web_search']) if provider=='openai' else False}
+ return {'backend':backend,'model':options.get('model',API_DEFAULTS[provider]['model']),'web_search':options.get('web_search',API_DEFAULTS[provider]['web_search']) if provider=='openai' else False,**({'base_url':options.get('base_url','')} if provider=='ollama' else {})}
 
 def check_path(root,backend):return shared_root(root).parent/('runtime/'+api_provider(backend)+'_connection_check.json')
 
+def check_fingerprint(options,key,connection):return _fingerprint([options['model'],key,connection]+([options['base_url']] if options.get('base_url') else []))
+
 def connection_check(root,options,key,connection):
  check=_read(check_path(root,options['backend']),{})
- if check.get('fingerprint')!=_fingerprint([options['model'],key,connection]):return {'ok':False,'stale':bool(check),'checked_at':check.get('checked_at')}
+ if check.get('fingerprint')!=check_fingerprint(options,key,connection):return {'ok':False,'stale':bool(check),'checked_at':check.get('checked_at')}
  return check
 
 
@@ -80,7 +112,7 @@ def public_state(root):
  for provider in API_DEFAULTS:
   profile=config(root,provider);key=credentials(root,provider);environment_keys[provider]=key
   from api_provider_errors import last_error
-  profiles[provider]={**profile,'last_error':last_error(root,provider),'api_key_saved':bool(stored.get(credential_name(provider))),'api_key_configured':bool(key),'api_key_source':'file' if stored.get(credential_name(provider)) else 'environment' if key else None,'connection_check':connection_check(root,profile,key,connection)}
+  profiles[provider]={**profile,'last_error':last_error(root,provider),'api_key_saved':bool(stored.get(credential_name(provider))),'api_key_configured':bool(key),'api_key_source':'file' if stored.get(credential_name(provider)) else 'environment' if key and provider!='ollama' else None,'connection_check':connection_check(root,profile,key,connection)}
  revision=_fingerprint({'config':options,'providers':{k:config(root,k) for k in API_DEFAULTS},'secret':stored,'environment_keys':environment_keys,'connection':connection,'cli_model':cli_model(root)})
  active=profiles[api_provider(options['backend'])]
  mcp_check=_read(shared_root(root).parent/'runtime/mcp_connection_check.json',{})
@@ -101,18 +133,18 @@ def _write(path,value,private=False):
 
 def save(root,data):
  from speaker_settings import config_lock
- if not isinstance(data,dict) or set(data)-{'expected_revision','backend','api_provider','cli_model','model','web_search','api_key','clear_api_key','mcp_url','mcp_token'}:raise ValueError('Nieprawidłowe ustawienia backendu AI.')
+ if not isinstance(data,dict) or set(data)-{'expected_revision','backend','api_provider','cli_model','model','web_search','base_url','api_key','clear_api_key','mcp_url','mcp_token'}:raise ValueError('Nieprawidłowe ustawienia backendu AI.')
  expected=data.get('expected_revision')
  if not isinstance(expected,str):raise ValueError('Odśwież ustawienia AI przed zapisem.')
  for field in ('web_search','clear_api_key'):
   if field in data and type(data[field]) is not bool:raise ValueError('Nieprawidłowy przełącznik AI.')
- for field in ('api_key','mcp_url','mcp_token'):
+ for field in ('base_url','api_key','mcp_url','mcp_token'):
   if field in data and (not isinstance(data[field],str) or len(data[field])>2048 or any(ord(c)<32 for c in data[field])):raise ValueError('Nieprawidłowy sekret lub adres MCP.')
  with config_lock(shared_root(root)):
   current=public_state(root)
   if current['revision']!=expected:raise ValueError('Ustawienia AI zmieniły się. Odśwież panel przed zapisem.')
   backend=data.get('backend',config(root)['backend'])
-  if backend not in ('codex','openai','deepseek'):raise ValueError('Wybierz Codex CLI, OpenAI API lub DeepSeek API.')
+  if backend not in ('codex',*API_DEFAULTS):raise ValueError('Wybierz Codex CLI, OpenAI API, DeepSeek API lub Ollama.')
   if 'cli_model' in data:
    from agent_preferences import validate
    if backend!='codex':raise ValueError('Model Codex CLI dotyczy połączenia Codex CLI.')
@@ -122,10 +154,16 @@ def save(root,data):
   proposed={**config(root,provider),'backend':backend};stored=secret(root)
   for field in ('model','web_search'):
    if field in data:proposed[field]=data[field]
-  if not isinstance(proposed['model'],str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}',proposed['model']):raise ValueError('Nieprawidłowa nazwa modelu API.')
+  if not isinstance(proposed['model'],str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,99}' if provider=='ollama' else r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}',proposed['model']):raise ValueError('Nieprawidłowa nazwa modelu API.')
   if provider=='deepseek':
    if not proposed['model'].startswith('deepseek-'):raise ValueError('Wybierz model DeepSeek z listy modeli tego dostawcy.')
    proposed['web_search']=False
+  if provider=='ollama':
+   if data.get('api_key'):raise ValueError('Lokalna Ollama nie używa klucza API.')
+   if data.get('base_url','').strip():proposed['base_url']=ollama_url(data['base_url'])
+   if backend=='ollama' and not proposed['base_url']:raise ValueError('Podaj adres serwera Ollama.')
+   proposed['web_search']=False
+  elif 'base_url' in data:raise ValueError('Nieprawidłowe ustawienia backendu AI.')
   name=credential_name(provider)
   if data.get('clear_api_key'):stored.pop(name,None)
   if data.get('api_key'):
@@ -139,7 +177,7 @@ def save(root,data):
   elif data.get('mcp_token'):
    if not stored.get('mcp_url'):raise ValueError('Podaj adres MCP razem z tokenem.')
    stored['mcp_token']=data['mcp_token']
-  key=stored.get(name) or os.environ.get('DEEPSEEK_API_KEY' if provider=='deepseek' else 'OPENAI_API_KEY','')
+  key=OLLAMA_KEY if provider=='ollama' else stored.get(name) or os.environ.get(KEY_VARIABLES[provider],'')
  checked=None
  if backend in API_DEFAULTS:
   if not key:raise ValueError('Najpierw podaj klucz API wybranego dostawcy.')
@@ -149,7 +187,7 @@ def save(root,data):
  with config_lock(shared_root(root)):
   if public_state(root)['revision']!=expected:raise ValueError('Ustawienia AI zmieniły się podczas sprawdzania. Odśwież panel.')
   path=shared_root(root)/'assistant_backend.json';raw=_read(path,{})
-  raw.update(backend=backend);raw[provider]={k:proposed[k] for k in ('model','web_search')}
+  raw.update(backend=backend);raw[provider]={k:proposed[k] for k in ('model','web_search','base_url') if k in proposed}
   if 'cli_model' in data:raw['codex']={**raw.get('codex',{}),'model':data['cli_model']}
   _write(secret_path(root),stored,private=True);_write(path,raw)
   if checked:_write(check_path(root,provider),checked)

@@ -11,7 +11,7 @@ import threading
 
 
 class EgressPolicy:
-    def __init__(self, lan=None, api_host='api.deepseek.com', resolver=None, extra_api_hosts=()):
+    def __init__(self, lan=None, api_host='api.deepseek.com', resolver=None, extra_api_hosts=(), local_hosts=None):
         if lan is None:
             from pathlib import Path
             from network_environment import load
@@ -31,6 +31,8 @@ class EgressPolicy:
             host=urlsplit(cfg.get('mcp_servers',{}).get('home-assistant',{}).get('url','')).hostname
             if host:self.local_names.add(host.lower())
         except (OSError,ValueError):pass
+        # Names chosen in the dashboard. They must still resolve inside the LAN.
+        self.local_hosts = local_hosts or (lambda: ())
         self.api_addresses = set()
         self.lock = threading.Lock()
         self.resolver = resolver or socket.getaddrinfo
@@ -55,7 +57,7 @@ class EgressPolicy:
         name = self.hostname(host)
         with self.lock:
             registered = name.split('%', 1)[0] in self.api_addresses
-        if self.is_lan(name) or registered or name in self.api_hosts or name in self.local_names or name.endswith('.local'):
+        if self.is_lan(name) or registered or name in self.api_hosts or name in self.local_names or name.endswith('.local') or name in self.local_hosts():
             return
         raise PermissionError('External DNS blocked by offline experiment: ' + name)
 

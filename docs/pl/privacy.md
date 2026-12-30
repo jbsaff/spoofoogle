@@ -2,7 +2,7 @@
 
 ## Przetwarzanie lokalne i AI w chmurze
 
-Whisper lokalnie transkrybuje dźwięk, a Piper lokalnie syntezuje odpowiedzi. Wybrany backend chmurowy otrzymuje rozpoznany tekst, rozmowę głośnika oraz skonfigurowany kontekst domu/urządzenia potrzebny do obsługi. Codex CLI korzysta z własnego logowania ChatGPT; OpenAI API i DeepSeek API z osobnych kluczy dostawców. Odpowiednie dane wejściowe i wyniki narzędzi HA mogą trafiać do wybranego dostawcy. Lokalna mowa nie oznacza działania całego asystenta offline.
+Whisper lokalnie transkrybuje dźwięk, a Piper lokalnie syntezuje odpowiedzi. Wybrany backend chmurowy otrzymuje rozpoznany tekst, rozmowę głośnika oraz skonfigurowany kontekst domu/urządzenia potrzebny do obsługi. Codex CLI korzysta z własnego logowania ChatGPT; OpenAI API i DeepSeek API z osobnych kluczy dostawców. Odpowiednie dane wejściowe i wyniki narzędzi HA mogą trafiać do wybranego dostawcy. Przy Ollamie te dane trafiają na Twój własny serwer w sieci LAN. Lokalna mowa nie oznacza działania całego asystenta offline.
 
 Żądania Home Assistant korzystają z zapisanego MCP. Lokalny tor HA nadal komunikuje się z HA; dla obsługiwanych komend może ominąć zapytanie do chmurowego AI. Wyszukiwanie WWW DeepSeek jest wyłączone w integracji. Opcjonalne wyszukiwanie OpenAI podlega jego zasadom. Retencja i rozliczenia po stronie dostawcy wynikają z jego warunków.
 

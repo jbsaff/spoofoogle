@@ -21,7 +21,7 @@ while (($#)); do
    [[ $# -ge 2 ]] || { echo "Missing $1 value" >&2; exit 2; }; configure_args+=("$1" "$2"); shift 2 ;;
   --help|-h)
    echo 'bash install.sh [--speech-language en|pl|de|fr|es|it|nl] [--whisper-language auto|LANG]'
-   echo ' [--ai-backend codex|openai|deepseek] (default: codex; API backends have separate billing)'
+   echo ' [--ai-backend codex|openai|deepseek|ollama] (default: codex; cloud API backends have separate billing)'
    echo ' [--whisper-model tiny|base|small|medium] [--piper-voice ID] [--python PATH]'
    echo ' [--yes] [--skip-system-deps] [--no-services] [--skip-models] [--dry-run]'
    echo 'Unattended first install: set SPOOFOOGLE_PANEL_PASSWORD in the environment.'
@@ -72,6 +72,9 @@ printf '\nOpen http://SERVER_LAN_IP:8088 on your trusted LAN. Choose PL/EN at lo
 printf 'Selected AI backend: %s\n' "$ai_backend"
 if [[ "$ai_backend" == codex ]]; then
  echo 'Sign in with your own ChatGPT account in the panel. Home Assistant MCP is optional.'
+elif [[ "$ai_backend" == ollama ]]; then
+ echo 'Enter your Ollama server address and model in AI Assistant -> Connections.'
+ echo 'The Ollama server must be on this LAN. Home Assistant MCP is optional.'
 else
  echo 'Configure the selected provider API key and model in AI Assistant -> Connections.'
  echo 'API usage is billed separately from ChatGPT. Home Assistant MCP is optional.'
