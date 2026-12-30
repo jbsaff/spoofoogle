@@ -781,8 +781,8 @@
   },
   {
     "path": "app/release_updates.py",
-    "bytes": 34139,
-    "sha256": "165f5cd7f33484205b7de6b5eaeb070a121dc8b745d7298443d03ae86afc1192"
+    "bytes": 34137,
+    "sha256": "fcf7c2bd90efe624216e830cc2279ba75e6ffdf9be56feae9e91f8a58ae446b4"
   },
   {
     "path": "app/s3_bootstrap_control.py",

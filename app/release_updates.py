@@ -2,7 +2,7 @@
 import argparse,contextlib,hashlib,json,os,re,shutil,stat,subprocess,sys,tarfile,threading,time,urllib.request,uuid
 from pathlib import Path,PurePosixPath
 
-REPOSITORY='bskrobek/spoofoogle'
+REPOSITORY='jbsaff/spoofoogle'
 PROTOCOL=1
 DATA_SCHEMA=1
 UNITS=('mini-network.service','mini-voice.service','mini-device-manager.service','mini-panel.service')
