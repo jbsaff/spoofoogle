@@ -95,7 +95,7 @@ class ReleaseUpdateTests(unittest.TestCase):
   with tarfile.open(archive,'w:gz') as package:package.add(self.work/'source',arcname='release')
   self.assertEqual(set(u.extract(archive,self.base/'extracted')),set(self.rows))
  def test_versions_follow_numeric_and_prerelease_order(self):
-  ordered=['0.8.0-alpha.1','0.8.0-alpha.2','0.8.0-alpha.10','0.8.0-beta.1','0.8.0','0.8.1','0.10.0','1.0.0']
+  ordered=['0.8.0-alpha.1','0.8.0-alpha.2','0.8.0-alpha.6','0.8.0-alpha.6.ollama.1','0.8.0-alpha.7','0.8.0-alpha.10','0.8.0-beta.1','0.8.0','0.8.1','0.10.0','1.0.0']
   self.assertEqual(sorted(reversed(ordered),key=u.version_key),ordered)
   for value in ('main','../../oops','1.2','01.2.3','1.2.3-alpha..1','1.2.3-01','1.2.3-alpha.'):
    with self.assertRaises(u.UpdateError):u.version_key(value)
