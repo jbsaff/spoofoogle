@@ -14,7 +14,7 @@
 
 > **Projekt w aktywnym rozwoju · eksperymentalna wersja alfa.** Funkcje, instalacja i konfiguracja mogą się zmieniać. Mogą występować błędy i niedopracowane ścieżki obsługi; zgodność z każdym głośnikiem i wersją firmware nie jest gwarantowana. Sprawdź działanie u siebie przed codziennym użytkowaniem. Zgłoszenia błędów i pomoc w rozwoju są mile widziane.
 
-Lokalny most asystenta głosowego dla Google Home Mini (Gen1) i Nest Mini (Gen2), korzystający z wbudowanego **wybudzania „Hey Google”**, lokalnego Whispera, lokalnej syntezy Piper i opcjonalnego sterowania Home Assistant. Odpowiedzi korzystają z **natywnego połączenia głosowego**. Podtrzymywanie rozmowy pozwala zadawać kolejne pytania bez ponownego wybudzania, dopóki trwa okno nasłuchu kontynuacji. Każdy głośnik zachowuje własną rozmowę i przypisany pokój.
+Lokalny most asystenta głosowego dla Google Home Mini (Gen1), Nest Mini (Gen2) i eksperymentalnie dużego Google Home, korzystający z wbudowanego **wybudzania „Hey Google”**, lokalnego Whispera, lokalnej syntezy Piper i opcjonalnego sterowania Home Assistant. Odpowiedzi korzystają z **natywnego połączenia głosowego**. Podtrzymywanie rozmowy pozwala zadawać kolejne pytania bez ponownego wybudzania, dopóki trwa okno nasłuchu kontynuacji. Każdy głośnik zachowuje własną rozmowę i przypisany pokój.
 
 **Natywne timery korzystają z protokołu głośnika i jego własnego dzwonka, zamiast dźwięku przesyłanego przez Cast.** Cast służy do odtwarzania muzyki i multimediów oraz wykrywania głośników; odpowiedzi głosowe i dzwonki natywnych timerów nie korzystają z Cast TTS. Projekt działa z oryginalnym firmware, bez instalowania własnego mechanizmu wybudzania.
 

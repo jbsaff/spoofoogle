@@ -35,7 +35,8 @@ def target(device_id,root,now=None,allow_saved=False):
  else:raise DeviceDiscoveryRequired('Najpierw odśwież wykrywanie głośników.')
  from network_environment import load,valid_device
  valid_device(item['ip'],load(root))
- if item.get('model') not in ('Google Nest Mini','Google Home Mini') or item.get('port')!=8009:raise ValueError('Profil obsługuje Google Home Mini Gen1 i Nest Mini Gen2.')
+ from speaker_transport_profiles import MODELS
+ if item.get('model') not in MODELS or item.get('port')!=8009:raise ValueError('Profil obsługuje Google Home, Google Home Mini i Nest Mini.')
  return {k:item[k] for k in ('id','ip','name','model')}
 
 def neighbor(ip,root=None):

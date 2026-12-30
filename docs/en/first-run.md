@@ -4,7 +4,9 @@ The wizard opens after the first dashboard sign-in and resumes the saved step un
 
 ## 1. Pair speakers in Google Home
 
-Pair each Google Home Mini (Gen1) or Nest Mini (Gen2) in the **Google Home app**, connect it to Wi-Fi and check that its controls work. The phone, speaker and Spoofoogle host must be able to communicate on the LAN. Allow the speaker Internet access during Google Home pairing.
+Pair each Google Home Mini (Gen1), Nest Mini (Gen2) or Google Home in the **Google Home app**, connect it to Wi-Fi and check that its controls work. The phone, speaker and Spoofoogle host must be able to communicate on the LAN. Allow the speaker Internet access during Google Home pairing.
+
+The full-size Google Home uses the same setup and transport as the Minis, but it has not been confirmed on a physical speaker yet. A successful voice test in the setup is the confirmation. **Speakers → Models to scan for** chooses which models a network scan shows; every supported model is on by default. Speakers you already added are not affected.
 
 If Spoofoogle is already handling speakers, use **Pause all speakers**. Wait until the wizard confirms that interception has stopped before pairing or resetting a speaker. This pauses handling on this server; check other running installations separately. The wizard cannot change router rules. After clicking, the panel shows stopping progress and then confirms that handling is paused. Continuing unlocks preparation but leaves speakers off. Start each speaker separately with “Prepare speaker” in the Speaker tests step.
 

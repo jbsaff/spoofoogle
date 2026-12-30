@@ -103,10 +103,13 @@ class PanelTests(unittest.TestCase):
         row=turns(self.root)[0]
         self.assertEqual(row['route'],'local');self.assertEqual(row['capture'],3.2);self.assertEqual(row['total'],5.2)
         self.assertNotIn('transcript',row)
-    def test_discovery_only_registers_minis_in_the_local_network(self):
+    def test_discovery_only_registers_supported_speakers_in_the_local_network(self):
         import panel_discovery,sys
         infos={
             'mini':Mock(properties={b'md':b'Google Home Mini',b'fn':b'Mini',b'id':b'one'},addresses=[bytes([192,168,50,53])],port=8009),
+            'home':Mock(properties={b'md':b'Google Home',b'fn':b'Home',b'id':b'two'},addresses=[bytes([192,168,50,54])],port=8009),
+            'max':Mock(properties={b'md':b'Google Home Max',b'fn':b'Max',b'id':b'three'},addresses=[bytes([192,168,50,55])],port=8009),
+            'group':Mock(properties={b'md':b'Google Cast Group',b'fn':b'Group',b'id':b'four'},addresses=[bytes([192,168,50,54])],port=32000),
             'tv':Mock(properties={b'md':b'Chromecast',b'fn':b'TV'},addresses=[bytes([192,168,50,60])],port=8009),
             'remote':Mock(properties={b'md':b'Google Nest Mini'},addresses=[bytes([8,8,8,8])],port=8009)}
         zc=Mock();zc.get_service_info.side_effect=lambda kind,name,timeout:infos[name]
@@ -115,12 +118,28 @@ class PanelTests(unittest.TestCase):
             return Mock()
         module=Mock(Zeroconf=Mock(return_value=zc),ServiceBrowser=browser,ServiceListener=object,IPVersion=Mock())
         with patch.dict(sys.modules,{'zeroconf':module}),patch.object(panel_discovery,'_LAST',0),patch.object(panel_discovery.time,'sleep'),patch('speaker_firmware.read',return_value={'cast_version':'3.78.synthetic','build_number':'123456','checked_at':1,'status':'ok'}) as firmware:
-            self.assertEqual(panel_discovery.scan(self.root),1)
-        discovered=json.loads((self.root/'panel_devices.json').read_text())['devices']
-        self.assertEqual(discovered[0]['ip'],'192.168.50.53')
-        firmware.assert_called_once_with('192.168.50.53')
+            self.assertEqual(panel_discovery.scan(self.root),2)
+            discovered=json.loads((self.root/'panel_devices.json').read_text())['devices']
+            self.assertEqual([(item['model'],item['ip']) for item in discovered],[('Google Home Mini','192.168.50.53'),('Google Home','192.168.50.54')])
+            self.assertEqual(sorted(call.args[0] for call in firmware.call_args_list),['192.168.50.53','192.168.50.54'])
+            panel_discovery.set_scan_model({'model':'Google Home','enabled':False},self.root)
+            with patch.object(panel_discovery,'_LAST',0):self.assertEqual(panel_discovery.scan(self.root),1)
+            discovered=json.loads((self.root/'panel_devices.json').read_text())['devices']
         self.assertEqual(discovered[0]['firmware']['cast_version'],'3.78.synthetic')
         self.assertEqual(len(discovered),1)
+
+    def test_scan_models_default_to_every_supported_model_and_keep_one_enabled(self):
+        import panel_discovery
+        names=[item['model'] for item in panel_discovery.scan_models(self.root)]
+        self.assertEqual(names,['Google Home Mini','Google Nest Mini','Google Home'])
+        self.assertTrue(all(item['enabled'] for item in panel_discovery.scan_models(self.root)))
+        for data in ({},{'model':'Chromecast','enabled':True},{'model':'Google Home','enabled':1},{'model':'Google Home','enabled':True,'extra':1},{'model':[],'enabled':True}):
+            with self.subTest(data=data),self.assertRaises(ValueError):panel_discovery.set_scan_model(data,self.root)
+        for name in names[:2]:panel_discovery.set_scan_model({'model':name,'enabled':False},self.root)
+        with self.assertRaises(ValueError):panel_discovery.set_scan_model({'model':names[2],'enabled':False},self.root)
+        self.assertEqual([item['enabled'] for item in panel_discovery.scan_models(self.root)],[False,False,True])
+        panel_discovery.set_scan_model({'model':names[0],'enabled':True},self.root)
+        self.assertEqual([item['enabled'] for item in panel_discovery.scan_models(self.root)],[True,False,True])
 
     def test_successful_ai_fallback_is_not_reported_as_an_execution_error(self):
         logs=self.root.parent/'logs';logs.mkdir()

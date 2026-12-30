@@ -3,6 +3,7 @@ import hashlib,json,subprocess
 from pathlib import Path
 from panel_data import read_json,atomic_json
 from network_environment import load,normalize,detect
+from speaker_transport_profiles import MODELS
 
 def revision(value):return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 
@@ -12,7 +13,7 @@ def state(root):
  except (OSError,ValueError) as failure:error=str(failure)
  return {'configured':bool(configuration),'configuration':configuration,'revision':revision(configuration),'error':error,
          'installation':{k:v for k,v in read_json(root/'deployment.json',{}).items() if k in ('service_user','project_directory','service_home','legacy_primary')},
-         'supported_models':['Google Home Mini','Google Nest Mini']}
+         'supported_models':list(MODELS)}
 
 def verify_host(c):
  rows=json.loads(subprocess.check_output(['ip','-j','-4','addr','show','dev',c['interface']],text=True,timeout=4))

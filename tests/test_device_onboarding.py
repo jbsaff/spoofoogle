@@ -82,4 +82,22 @@ class DeviceOnboardingTests(unittest.TestCase):
  def test_worker_rejects_identity_conflicts(self):
   for mac in [self.network['mini_mac'],self.network['router_mac'],'ff:ff:ff:ff:ff:ff','bad']:
    with self.assertRaises(ValueError):validate_profile({**self.device,'mac':mac},self.network)
+class GoogleHomeOnboardingTests(DeviceOnboardingTests):
+ """The full-size speaker goes through the same setup path as the Minis."""
+ def setUp(self):
+  super().setUp();self.device['model']='Google Home';self.scan()
+ def test_registry_and_transport_accept_the_speaker(self):
+  from speaker_registry import speakers
+  profile=self.checked()
+  row=next(item for item in speakers(self.root,{}) if item['discovery_id']==self.device['id'])
+  self.assertEqual((row['model'],row['generation'],row['profile_ready']),('Google Home',1,True))
+  self.assertIn('ip saddr 192.168.50.32',rules(profile,self.network)[1])
+  with self.assertRaises(ValueError):validate_profile({**profile,'model':'Google Home Max'},self.network)
+ def test_switching_off_the_scan_keeps_an_added_speaker(self):
+  from panel_discovery import set_scan_model
+  from speaker_registry import speakers
+  self.checked();set_scan_model({'model':'Google Home','enabled':False},self.root)
+  (self.root/'panel_devices.json').write_text(json.dumps({'scanned_at':time.time(),'devices':[]}))
+  self.assertIn(self.device['id'],[item['discovery_id'] for item in speakers(self.root,{})])
+
 if __name__=='__main__':unittest.main()

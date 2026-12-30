@@ -345,6 +345,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200,request(data['action'],data['id'],self.server.root))
             except ValueError as error:return self.reply(400,{'error':str(error)})
             except Exception:return self.reply(502,{'error':'Nie udało się potwierdzić połączenia z głośnikiem.'})
+        if path=='/api/speakers/models':
+            try:
+                from panel_discovery import set_scan_model
+                return self.reply(200,{'scan_models':set_scan_model(data,self.server.root)})
+            except ValueError as error:return self.reply(400,{'error':str(error)})
         if path=='/api/discover':
             try:
                 from panel_discovery import scan

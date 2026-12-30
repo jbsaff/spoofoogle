@@ -1,6 +1,6 @@
 # Generic installation
 
-Start with [English installation](docs/en/installation.md) or [instalacja po polsku](docs/pl/installation.md). The supported starting point is Ubuntu 24.04+/Debian 13 with Python 3.12+, systemd and Google Home Mini Gen1/Nest Mini Gen2 on a reachable private LAN.
+Start with [English installation](docs/en/installation.md) or [instalacja po polsku](docs/pl/installation.md). The supported starting point is Ubuntu 24.04+/Debian 13 with Python 3.12+, systemd and Google Home Mini Gen1/Nest Mini Gen2 (or, experimentally, Google Home) on a reachable private LAN.
 
 Run `bash install.sh --dry-run` to review first-install choices without changes. Codex CLI is the default; `--ai-backend openai`, `--ai-backend deepseek` and `--ai-backend ollama` are explicit experimental alternatives. Credentials are configured after installation. Pair speakers in Google Home before running the first-run wizard; HA can be added later.
 

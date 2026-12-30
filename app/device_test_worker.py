@@ -9,7 +9,8 @@ PORT=9443
 def validate_profile(profile,network):
  from network_environment import valid_device
  valid_device(profile['ip'],network)
- if profile.get('model') not in ('Google Nest Mini','Google Home Mini'):raise ValueError('Unsupported device model')
+ from speaker_transport_profiles import MODELS
+ if profile.get('model') not in MODELS:raise ValueError('Unsupported device model')
  mac=profile.get('mac','')
  if not re.fullmatch(r'(?:[0-9a-f]{2}:){5}[0-9a-f]{2}',mac) or int(mac[:2],16)&1 or mac in {network.get('mini_mac'),network['router_mac']}:raise ValueError('Unsafe device identity')
  return profile

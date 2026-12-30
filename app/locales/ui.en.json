@@ -877,7 +877,7 @@
   "Proces potwierdzający konfigurację nie działa.": "The configuration acknowledgement worker is not running.",
   "Proces potwierdził odczyt. Ustawienia obowiązują przy kolejnych operacjach.": "The worker acknowledged the settings. They apply to subsequent operations.",
   "Profil HA nie pasuje do adresu MAC głośnika.": "The HA profile does not match the speaker MAC address.",
-  "Profil obsługuje Google Home Mini Gen1 i Nest Mini Gen2.": "The profile supports Google Home Mini Gen1 and Nest Mini Gen2.",
+  "Profil obsługuje Google Home, Google Home Mini i Nest Mini.": "The profile supports Google Home, Google Home Mini and Nest Mini.",
   "Profil urządzenia zmienił się. Odśwież panel.": "The device profile changed. Refresh the dashboard.",
   "Przenieś starszy profil do wspólnego menedżera urządzeń.": "Migrate the legacy profile to the shared device manager.",
   "Przygotowanie nie powiodło się. Sprawdź konfigurację urządzenia i instalacji.": "Preparation failed. Check the device and installation settings.",
@@ -1014,7 +1014,7 @@
   "Nie udało się zapisać ustawień MCP. Dotychczasowa konfiguracja została zachowana.": "MCP settings could not be saved. The previous configuration was preserved.",
   "Najpierw wyłącz obsługę głośnika, aby zmienić tryb HA.": "Stop the speaker agent before changing its HA mode.",
   "Nieprawidłowy tryb HA.": "Invalid HA mode.",
-  "Google Home Mini Gen1 i Nest Mini Gen2 · HA opcjonalny do sterowania domem i pokoi.": "Google Home Mini Gen1 and Nest Mini Gen2 · HA is optional for home control and rooms.",
+  "Google Home, Google Home Mini i Nest Mini · HA opcjonalny do sterowania domem i pokoi.": "Google Home, Google Home Mini and Nest Mini · HA is optional for home control and rooms.",
   "· przekazane żądania konfiguracji: {1}": "· forwarded configuration requests: {1}",
   "OpenAI API · HA opcjonalny": "OpenAI API · optional HA",
   "Połączenie z HA jest opcjonalne i wspólne dla obu backendów. Ustawisz je w osobnym formularzu.": "The HA connection is optional and shared by both backends. Configure it using its separate form.",
@@ -1577,5 +1577,10 @@
   "Wybrany model nie jest zainstalowany na serwerze Ollama. Pobierz go lub wybierz inny.": "The selected model is not installed on the Ollama server. Pull it there or choose another one.",
   "Ollama API jest chwilowo niedostępne. Spróbuj ponownie później.": "Ollama API is temporarily unavailable. Please try again later.",
   "Ollama": "Ollama",
-  "http://192.168.1.10:11434": "http://192.168.1.10:11434"
+  "http://192.168.1.10:11434": "http://192.168.1.10:11434",
+  "Wykrywane modele": "Models to scan for",
+  "Skanowanie sieci pokazuje tylko zaznaczone modele. Dodane już głośniki pozostają bez zmian.": "A network scan shows only the selected models. Speakers you already added stay as they are.",
+  "Zapisano. Zmiana obowiązuje od następnego skanowania.": "Saved. The change applies from the next scan.",
+  "Nieprawidłowy wybór modelu głośnika.": "Invalid speaker model selection.",
+  "Pozostaw włączony co najmniej jeden model głośnika.": "Keep at least one speaker model selected."
 }

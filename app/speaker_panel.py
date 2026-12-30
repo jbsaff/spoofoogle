@@ -34,6 +34,8 @@ def snapshot(root,selection='all'):
  from local_rooms import snapshot as room_snapshot
  result['onboarding']=wizard_status(root,ai=result['ai_backend'],codex=result['codex_auth'],services=service)
  result['local_rooms']=room_snapshot(root)
+ from panel_discovery import scan_models
+ result['scan_models']=scan_models(root)
  return result
 
 def timer_action(data,root):

@@ -4,7 +4,9 @@ Kreator otwiera się po pierwszym zalogowaniu do panelu i wraca do zapisanego et
 
 ## 1. Sparuj głośniki w Google Home
 
-Dodaj każdy Google Home Mini (Gen1) lub Nest Mini (Gen2) w **aplikacji Google Home**, połącz z Wi-Fi i sprawdź, czy działają jego elementy sterowania. Telefon, głośnik i serwer Spoofoogle muszą móc komunikować się w LAN. Podczas parowania w Google Home zapewnij głośnikowi Internet.
+Dodaj każdy Google Home Mini (Gen1), Nest Mini (Gen2) lub Google Home w **aplikacji Google Home**, połącz z Wi-Fi i sprawdź, czy działają jego elementy sterowania. Telefon, głośnik i serwer Spoofoogle muszą móc komunikować się w LAN. Podczas parowania w Google Home zapewnij głośnikowi Internet.
+
+Duży Google Home korzysta z tego samego przygotowania i transportu co Mini, ale nie został jeszcze potwierdzony na fizycznym głośniku. Potwierdzeniem jest udany test głosowy podczas przygotowania. **Głośniki → Wykrywane modele** określa, które modele pokazuje skanowanie sieci; domyślnie włączone są wszystkie obsługiwane. Dodane już głośniki pozostają bez zmian.
 
 Jeśli Spoofoogle już obsługuje urządzenia, kliknij **Wstrzymaj wszystkie głośniki**. Przed parowaniem lub resetem poczekaj na potwierdzenie zatrzymania przechwytywania. Dotyczy to tylko tego serwera; inne uruchomione instalacje sprawdź osobno. Kreator nie zmienia reguł routera. Po kliknięciu panel pokazuje zatrzymywanie, a następnie potwierdzenie wstrzymania. Przejście dalej odblokowuje przygotowanie, ale pozostawia głośniki wyłączone. Obsługę każdego uruchamia się osobno przyciskiem „Przygotuj głośnik” w etapie Testy głośników.
 

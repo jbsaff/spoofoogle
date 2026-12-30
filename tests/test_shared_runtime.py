@@ -38,6 +38,7 @@ class SharedRuntimeTests(unittest.TestCase):
         self.assertEqual(for_model('Google Home Mini').generation,1)
         self.assertEqual(for_model('Google Nest Mini').generation,2)
         self.assertNotEqual(for_model('Google Home Mini').name,for_model('Google Nest Mini').name)
+        self.assertEqual(for_model('Google Home').bootstrap_hosts,for_model('Google Home Mini').bootstrap_hosts)
         with self.assertRaises(ValueError):for_model('Unsupported')
     def test_twenty_managed_speakers_have_no_implicit_count_limit(self):
         from device_manager import Supervisor

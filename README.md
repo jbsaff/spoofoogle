@@ -14,7 +14,7 @@
 
 > **Under active development · experimental alpha.** Features, installation and configuration may change. Bugs and incomplete flows are possible, and compatibility with every speaker or firmware version is not guaranteed. Test your own setup before relying on it for everyday use. Bug reports and contributions are welcome.
 
-A local voice assistant bridge for Google Home Mini (Gen1) and Nest Mini (Gen2), using the speaker's built-in **'Hey Google' wake word**, local Whisper speech recognition, local Piper speech synthesis and optional Home Assistant control. Replies use the **native voice connection**, with follow-up questions without repeating the wake word while the continuation listening window is open. Each speaker keeps its own conversation and room assignment.
+A local voice assistant bridge for Google Home Mini (Gen1), Nest Mini (Gen2) and, experimentally, the full-size Google Home, using the speaker's built-in **'Hey Google' wake word**, local Whisper speech recognition, local Piper speech synthesis and optional Home Assistant control. Replies use the **native voice connection**, with follow-up questions without repeating the wake word while the continuation listening window is open. Each speaker keeps its own conversation and room assignment.
 
 **Native timers use the speaker's own timer protocol and built-in alert, rather than a Cast sound.** Cast handles music/media playback and speaker discovery; voice replies and native timer alerts do not use Cast TTS. This works with the original firmware, without installing a replacement wake-word detector.
 

@@ -1,9 +1,24 @@
 """Bounded mDNS discovery and read-only version metadata; no pairing or changes."""
 import ipaddress,json,socket,threading,time
 from pathlib import Path
-from panel_data import ROOT,atomic_json
+from panel_data import ROOT,atomic_json,read_json
+from speaker_transport_profiles import MODELS
 _LOCK=threading.Lock()
+_MODELS_LOCK=threading.Lock()
 _LAST=0
+
+def scan_models(root=ROOT):
+    """Models included in a scan. Everything supported is on until switched off."""
+    disabled=read_json(Path(root)/'speaker_scan.json',{}).get('disabled',[])
+    return [{'model':model,'enabled':model not in disabled} for model in MODELS]
+
+def set_scan_model(data,root=ROOT):
+    if not isinstance(data,dict) or set(data)!={'model','enabled'} or data['model'] not in MODELS or type(data['enabled']) is not bool:raise ValueError('Nieprawidłowy wybór modelu głośnika.')
+    with _MODELS_LOCK:
+        disabled=[item['model'] for item in scan_models(root) if (not data['enabled'] if item['model']==data['model'] else not item['enabled'])]
+        if len(disabled)==len(MODELS):raise ValueError('Pozostaw włączony co najmniej jeden model głośnika.')
+        atomic_json(Path(root)/'speaker_scan.json',{'disabled':disabled})
+        return scan_models(root)
 
 def scan(root=ROOT,duration=4):
     global _LAST
@@ -15,6 +30,7 @@ def scan(root=ROOT,duration=4):
         if time.monotonic()-_LAST<15 and _LAST:raise ValueError('Odczekaj 15 sekund przed kolejnym skanowaniem.')
         from zeroconf import Zeroconf,ServiceBrowser,ServiceListener,IPVersion
         found={};lock=threading.Lock()
+        wanted={item['model'].casefold():item['model'] for item in scan_models(root) if item['enabled']}
         class Listener(ServiceListener):
             def add_service(self,zc,kind,name):self.update_service(zc,kind,name)
             def remove_service(self,zc,kind,name):pass
@@ -23,8 +39,8 @@ def scan(root=ROOT,duration=4):
                 if info is None:return
                 props={k.decode('utf-8','replace'):v.decode('utf-8','replace') if isinstance(v,bytes) else str(v)
                     for k,v in info.properties.items()}
-                model=props.get('md','')[:100]
-                if 'mini' not in model.casefold() or not any(x in model.casefold() for x in ('google','nest')):return
+                model=wanted.get(props.get('md','').strip().casefold())
+                if model is None:return
                 ips=[str(ipaddress.IPv4Address(a)) for a in info.addresses if len(a)==4]
                 ips=[ip for ip in ips if ipaddress.ip_address(ip) in subnet]
                 if not ips:return

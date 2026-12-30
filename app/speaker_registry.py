@@ -3,6 +3,7 @@ import re,time
 from pathlib import Path
 from panel_data import read_json,services
 from device_onboarding import profiles,key_for,manager_ready,storage
+from speaker_transport_profiles import MODELS,for_model
 STATUS_LABELS={'network_mismatch':'Poza wybraną siecią','address_changed':'Wykryto nowy adres','active':'Aktywny','restarting':'Ponowne uruchamianie','starting':'Uruchamianie','stopping':'Zatrzymywanie','testing':'Testowanie','queued':'Oczekuje','ready':'Gotowy','discovered':'Wykryty','offline':'Nieaktywny','error':'Błąd'}
 
 def canonical_id(speaker_id,root):
@@ -49,7 +50,7 @@ def speakers(root,service_state=None):
  for device_id,profile in known.items():items[device_id]={**items.get(device_id,{}),**profile}
  discovered={d.get('id'):d for d in scan.get('devices',[]) if d.get('id')}
  for device_id,item in items.items():
-  if item.get('model') not in ('Google Home Mini','Google Nest Mini'):continue
+  if item.get('model') not in MODELS:continue
   profile=known.get(device_id);key=key_for(device_id);meta=preference(key)
   raw=profile.get('state') if profile else None
   state={'checked':'ready','failed':'error','active':'active','starting':'starting','restarting':'restarting','testing':'testing','queued':'queued','stopping':'stopping'}.get(raw,'discovered')
@@ -57,7 +58,7 @@ def speakers(root,service_state=None):
   if profile and profile.get('test',{}).get('state')=='finishing' and profile.get('test',{}).get('mode')=='test' and state=='testing':state='stopping'
   new=discovered.get(device_id,{})
   if state=='active' and 0<=time.time()-scan.get('scanned_at',0)<=300 and new.get('ip') and new['ip']!=item['ip']:state='address_changed'
-  result.append({'speaker_id':key,'id':key,'discovery_id':device_id,'name':meta.get('name',item.get('name',item['model'])),'room':item.get('room',''),'ip':item['ip'],'mac':item.get('mac'),'model':item['model'],'generation':2 if item['model']=='Google Nest Mini' else 1,'driver':'managed','resume_on_startup':profile.get('desired_mode','agent' if raw in ('active','starting','restarting') else None)=='agent' if profile else False,'status':state,'status_label':STATUS_LABELS[state],'profile_ready':profile is not None,'standalone':bool(profile and profile.get('standalone')),'agent_available':bool(profile and profile.get('agent_available')),'configured':False,'port':8009,'report':profile.get('test',{}) if profile else {},'discovered_at':item.get('discovered_at'),'isolated_context':True})
+  result.append({'speaker_id':key,'id':key,'discovery_id':device_id,'name':meta.get('name',item.get('name',item['model'])),'room':item.get('room',''),'ip':item['ip'],'mac':item.get('mac'),'model':item['model'],'generation':for_model(item['model']).generation,'driver':'managed','resume_on_startup':profile.get('desired_mode','agent' if raw in ('active','starting','restarting') else None)=='agent' if profile else False,'status':state,'status_label':STATUS_LABELS[state],'profile_ready':profile is not None,'standalone':bool(profile and profile.get('standalone')),'agent_available':bool(profile and profile.get('agent_available')),'configured':False,'port':8009,'report':profile.get('test',{}) if profile else {},'discovered_at':item.get('discovered_at'),'isolated_context':True})
  for item in result:
   from speaker_firmware import public_metadata
   discovery=primary_discovery if item['driver']=='primary' else discovered.get(item.get('discovery_id'),{})
