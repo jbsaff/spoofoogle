@@ -141,7 +141,7 @@ def report(root,key):
  bootstrap=project/'runtime/device_bootstrap'/key
  version_raw=_read(project/'VERSION',project,128)
  version=version_raw.decode('ascii','ignore').strip() if version_raw else ''
- version=version if re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-(?:alpha|beta|rc)\.[0-9]+)?',version) else None
+ version=version if re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-(?:alpha|beta|rc)\.[0-9]+(?:\.ollama\.[0-9]+)?)?',version) else None
  events_raw=_json(directory/'diagnostic_events.json',project,[],MAX_HISTORY)
  events=[item for row in events_raw[-MAX_EVENTS:] if (item:=_event(row,now))] if isinstance(events_raw,list) else []
  attempts=[];timeline=[];begins={}

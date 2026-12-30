@@ -72,7 +72,7 @@
   {
     "path": "VERSION",
     "bytes": 23,
-    "sha256": "7151b59b574fa7472d98f22bc90cd2188d23ba3ae16dc3e4d1240ea3ec331773"
+    "sha256": "2bdb77aa5f41c80ca3569e73917744704b68dcfb34e076e0c2534cbeb5b8be2f"
   },
   {
     "path": "app/acoustic_utterance.py",
@@ -652,7 +652,7 @@
   {
     "path": "app/panel/index.html",
     "bytes": 5851,
-    "sha256": "2f06f0c12e5814540c86e3d706cfb97ce6caa0872fa2ae28863fd6a3f3b2a027"
+    "sha256": "477653742979925ba77480b39405f5a9876df6b7fd64c30388d09d4c987f4bbe"
   },
   {
     "path": "app/panel/logo-mark.png",
@@ -876,8 +876,8 @@
   },
   {
     "path": "app/speaker_setup_diagnostics.py",
-    "bytes": 22971,
-    "sha256": "516dcabb71ee36c4e27fdc033a587310d2c36ec08dbac6b3449a25c6ce75433b"
+    "bytes": 22992,
+    "sha256": "62f7bbf8ab90bddc13121e0059c71fc5c05dcff3cf4bb03210ba4323e692b99d"
   },
   {
     "path": "app/speaker_setup_worker.py",
@@ -1327,12 +1327,12 @@
   {
     "path": "package-lock.json",
     "bytes": 1236,
-    "sha256": "a89a216066c61ca585d1a7cd226fd3b8a04bb9549bcd03240d48b2e7f43e59c1"
+    "sha256": "e8764dbe5af344bd02c2a700ec667d1cab14ad69595daf57807238ed9c885b1e"
   },
   {
     "path": "package.json",
     "bytes": 437,
-    "sha256": "ed4269bab6eca6dcc2b0b4fcf46b53a59724256f63494efabc6983e97f2af3cd"
+    "sha256": "7c66941d34ac36eabce71a7b268aaa08d21ab95ff42ecd2178d834203b01558d"
   },
   {
     "path": "tests/bootstrap_fixtures.py",
@@ -1911,8 +1911,8 @@
   },
   {
     "path": "tests/test_speaker_setup_diagnostics.py",
-    "bytes": 20125,
-    "sha256": "c81e8d10c988c9c1dfde67faa1a2a32ac1976d2cdd78a98e481625fdd80acf7d"
+    "bytes": 20443,
+    "sha256": "380ed7ffa47c372911b833321978406962a5f0ab712bf26d0e4924c73d1c90cb"
   },
   {
     "path": "tests/test_speaker_status_i18n.py",

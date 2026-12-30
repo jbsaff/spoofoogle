@@ -42,6 +42,9 @@ class SetupDiagnosticTests(unittest.TestCase):
   self.assertEqual(value['capture']['last_http_status'],403);self.assertEqual(value['assessment']['primary_code'],'capture_helper_error')
   self.assertIn('auxiliary_tls_rejection_observed',value['assessment']['findings']);self.assertNotIn('s3_tls_rejection_observed',value['assessment']['findings'])
   self.assertFalse(value['privacy']['raw_logs_included']);self.assertEqual(value['timeline'][0]['attempt'],1)
+ def test_fork_version_is_reported(self):
+  for version,expected in [('0.8.0-alpha.3','0.8.0-alpha.3'),('0.8.0-alpha.6.ollama.2','0.8.0-alpha.6.ollama.2'),('0.8.0-alpha.6.private',None)]:
+   (self.project/'VERSION').write_text(version+'\n');self.assertEqual(report(self.root,self.key)['software']['version'],expected)
  def test_no_network_probe_or_service_change_is_performed(self):
   with patch('socket.create_connection',side_effect=AssertionError('no network')),patch('subprocess.run',side_effect=AssertionError('no commands')):
    self.assertEqual(report(self.root,self.key)['assessment']['primary_code'],'oauth_missing')
